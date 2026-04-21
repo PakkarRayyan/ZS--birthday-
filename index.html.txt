@@ -1,0 +1,149 @@
+index.html 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zuha</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #f7f3ef, #efe7df);
+    color: #2c2c2c;
+    scroll-behavior: smooth;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1.2s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    background: #c8a98d;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<section class="fade">
+    <h1>For Zuha 🎂</h1>
+    <p>Not a big surprise…</p>
+    <p>Just something I made for you.</p>
+    <p style="margin-top:20px;font-size:14px;">(Scroll slowly 😊)</p>
+</section>
+
+<section class="fade">
+    <h2>Hi ZS,</h2>
+    <p>
+    I was thinking what to do for your birthday…<br><br>
+    So instead of saying a lot,<br>
+    I made something small.<br><br>
+    But with time.
+    </p>
+</section>
+
+<section class="fade">
+    <h2>Something I’ve Noticed</h2>
+    <p>There’s a calmness in the way you talk</p>
+    <p>You don’t rush conversations… and that’s rare</p>
+    <p>You make things feel simple, in a good way</p>
+    <p>And I like that</p>
+</section>
+
+<section class="fade">
+    <h2>A Small Timeline</h2>
+    <p>The day we got engaged</p>
+    <p>Our first proper conversation</p>
+    <p>That first call 😊</p>
+    <p>And now… this</p>
+</section>
+
+<section class="fade">
+    <h2>Small Observation 😄</h2>
+    <p>I feel like you are:</p>
+    <p>Calm… but not boring</p>
+    <p>Reserved… but not distant</p>
+
+    <button onclick="showMessage()">Was I right?</button>
+    <p id="guess" class="hidden">I guess I’ll find out slowly 😊</p>
+</section>
+
+<section class="fade">
+    <h2>Happy Birthday, Zuha</h2>
+    <p>
+    I hope this year brings you<br>
+    clarity, happiness, and everything you're working towards.<br><br>
+
+    I’m really looking forward<br>
+    to knowing you more… step by step.
+    </p>
+
+    <button onclick="goToSecret()">One last thing</button>
+</section>
+
+<section class="fade">
+    <p style="font-size:12px; opacity:0.6;">
+    Made quietly… just for you
+    </p>
+</section>
+
+<script>
+const faders = document.querySelectorAll('.fade');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+faders.forEach(el => observer.observe(el));
+
+function showMessage(){
+    document.getElementById("guess").classList.remove("hidden");
+}
+
+function goToSecret(){
+    window.location.href = "secret.html";
+}
+</script>
+
+</body>
+</html>
